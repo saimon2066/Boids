@@ -225,7 +225,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 25
+  orthographic size: 130
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -344,7 +344,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 5888587570748850253
+    - rid: 5888587570748850253
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -360,7 +364,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1865446655
+--- !u!1 &2132427641
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -368,42 +372,44 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1865446657}
-  - component: {fileID: 1865446656}
+  - component: {fileID: 2132427643}
+  - component: {fileID: 2132427642}
   m_Layer: 0
-  m_Name: BoidsController
+  m_Name: BoidsControllerGPU
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1865446656
+--- !u!114 &2132427642
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1865446655}
+  m_GameObject: {fileID: 2132427641}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35dffb15a7340194b8fa0aea4549d634, type: 3}
+  m_Script: {fileID: 11500000, guid: 8c466be5d7a24321b83026d4e3e67b41, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Boids.BoidsController
-  _boidCount: 250
-  _distanceThreshold: 5
+  m_EditorClassIdentifier: Assembly-CSharp::Boids.BoidsControllerGPU
+  _boidCount: 50000
+  _spawnRange: 100
   _separation: 0.6
   _alingment: 1
   _cohesion: 0.8
+  _distanceThreshold: 5
   _turnSpeed: 0.5
-  _boidSpeed: 5
+  _moveSpeed: 5
   _boidSprite: {fileID: -3795437932344149621, guid: ef394b1873ac6ed41a2a9283ce43d9a9, type: 3}
---- !u!4 &1865446657
+  _boidCompute: {fileID: 7200000, guid: 2348b111175204d489f80b04c6640ec8, type: 3}
+--- !u!4 &2132427643
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1865446655}
+  m_GameObject: {fileID: 2132427641}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -418,4 +424,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
-  - {fileID: 1865446657}
+  - {fileID: 2132427643}

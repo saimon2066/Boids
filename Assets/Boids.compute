@@ -1,0 +1,70 @@
+#pragma kernel CSMain
+
+struct Boid
+{
+    uint ID;
+    float2 Direction;
+    float2 Position;
+};
+
+StructuredBuffer<Boid> InputBoidsBuffer;
+RWStructuredBuffer<Boid> OutputBoidsBuffer;
+
+int BoidCount;
+
+float SqrThreshold;
+
+float SeparationWeight;
+float AlignmentWeight;
+float CohesionWeight;
+
+[numthreads(64, 1, 1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)BoidCount)
+        return;
+
+    Boid thisBoid = InputBoidsBuffer[id.x];
+
+    float2 separation = float2(0, 0);
+    float2 alignment = float2(0, 0);
+    float2 cohesion = float2(0, 0);
+
+    uint neighbourCount = 0;
+
+    for (uint i2 = 0; i2 < (uint)BoidCount; i2++)
+    {
+        Boid boid = InputBoidsBuffer[i2];
+
+        if (boid.ID == thisBoid.ID)
+            continue;
+
+        float2 diff = boid.Position - thisBoid.Position;
+        float sqrDist = dot(diff, diff);
+
+        if (sqrDist < SqrThreshold)
+        {
+            neighbourCount++;
+
+            float2 toNeighbour = thisBoid.Position - boid.Position;
+            float lenght = length(toNeighbour);
+
+            if (lenght > 0)
+            {
+                separation += normalize(toNeighbour) / lenght;
+            }
+            alignment += boid.Direction;
+            cohesion += boid.Position;
+        }
+    }
+
+    if (neighbourCount != 0)
+    {
+        alignment = normalize(alignment / neighbourCount);
+        cohesion = normalize(cohesion / neighbourCount - thisBoid.Position);
+
+        thisBoid.Direction = normalize(separation * SeparationWeight + alignment * AlignmentWeight + cohesion * CohesionWeight);
+    }
+
+    OutputBoidsBuffer[id.x] = thisBoid;
+}

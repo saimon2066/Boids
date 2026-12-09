@@ -54,7 +54,7 @@ namespace Boids {
                 cohesion += (Vector2)neighbour._gameObject.transform.position;
             }
 
-            separation = separation;
+            // separation = separation;
             alingment = (alingment / _neighbours.Count).normalized;
             cohesion = (cohesion / _neighbours.Count - (Vector2)_gameObject.transform.position).normalized;
 
